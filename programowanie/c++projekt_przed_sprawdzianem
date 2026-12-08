@@ -1,0 +1,70 @@
+// Napisz program do zarządzania ocenami ucznia.
+// Program powinien:
+// Pobrać imię i nazwisko ucznia.
+// Wczytywać oceny ucznia z zakresu od 1 do 6. Wprowadzanie ocen powinno zakończyć się po wpisaniu liczby 0.
+// Liczba 0 nie może zostać zapisana jako ocena.
+// Jeżeli użytkownik poda ocenę spoza zakresu 1-6, program powinien wyświetlić komunikat o błędzie i poprosić o ponowne podanie oceny.
+// Oceny należy przechowywać w wektorze vectorint.
+// Po zakończeniu wprowadzania program powinien:
+// wyświetlić wszystkie oceny;
+// obliczyć średnią ocen;
+// wyświetlić najwyższą i najniższą ocenę;
+// policzyć, ile razy wystąpiła każda ocena;
+// wyświetlić informację, czy uczeń uzyskał średnią co najmniej 2,0.
+// Wyszukiwanie oceny powinno być realizowane przez osobną funkcję. Użytkownik podaje ocenę, a program wyświetla liczbę jej wystąpień.
+// Należy utworzyć funkcje do obliczania średniej, znajdowania najwyższej i najniższej oceny oraz wyświetlania ocen.
+// Wszystkie dane ucznia i jego oceny należy zapisać do pliku oceny.txt.
+// Program powinien umożliwić odczytanie danych z pliku i ponowne wyświetlenie ocen oraz średniej.
+// Uwaga: Jeżeli użytkownik nie poda żadnej oceny i od razu wpisze 0, program powinien wyświetlić komunikat, że nie można obliczyć średniej.
+
+
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+void wyswietlOceny(const vector<int>& oceny) {
+    for (int i = 0; i < oceny.size(); i++) {
+        cout << oceny[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    string imie, nazwisko;
+    cout << "Podaj imie ucznia: ";
+    cin >> imie;
+    cout << "Podaj nazwisko ucznia: ";
+    cin >> nazwisko;
+
+    vector<int> oceny;
+    int ocena;
+
+    cout << "Podaj oceny od 1 do 6 :" << endl;
+    while (true) {
+        cin >> ocena;
+        if (ocena == 0) {
+            break;
+        }
+        if (ocena < 1 || ocena > 6) {
+            cout << "Bledna ocena! Podaj liczbe z zakresu 1-6: ";
+        }
+        else
+        oceny.push_back(ocena);
+        
+    }
+        
+        
+        
+        
+        
+    cout << "Uczen: " << imie << " " << nazwisko << endl;
+    if (oceny.empty()) {
+        cout << "Nie podano zadnych ocen. Nie mozna obliczyc sredniej." << endl;
+    } else {
+        cout << "Wprowadzone oceny: ";
+        wyswietlOceny(oceny);
+    }
+    return 0;
+}
